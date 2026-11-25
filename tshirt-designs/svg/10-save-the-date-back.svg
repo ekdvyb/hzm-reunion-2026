@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3600" height="4200" viewBox="0 0 3600 4200">
+<text x="1800" y="1500" fill="#E5AB3E" font-family="Archivo Black" font-size="380" text-anchor="middle" dominant-baseline="central" letter-spacing="0">REUNION</text>
+<text x="1800" y="2150" fill="#F7E3AE" font-family="Montserrat" font-size="170" text-anchor="middle" dominant-baseline="central" letter-spacing="14">HARARE ZIMBABWE MISSION</text>
+<circle cx="1800" cy="3150" r="380" fill="none" stroke="#E5AB3E" stroke-width="15"/>
+<circle cx="1800" cy="3150" r="342.0" fill="none" stroke="#F7E3AE" stroke-width="4"/>
+<text x="1800" y="3127.2" fill="#E5AB3E" font-family="Archivo Black" font-size="197" text-anchor="middle" dominant-baseline="central" letter-spacing="3.8000000000000003">HZM</text>
+<line x1="1640.4" y1="3271.6" x2="1959.6" y2="3271.6" stroke="#F7E3AE" stroke-width="7"/>
+<text x="1800" y="3359.0" fill="#F7F2E4" font-family="Montserrat" font-size="68" text-anchor="middle" dominant-baseline="central" letter-spacing="7.6000000000000005">2026</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3600" height="4200" viewBox="0 0 3600 4200">
+<circle cx="1800" cy="1200" r="230" fill="none" stroke="#E5AB3E" stroke-width="9"/>
+<circle cx="1800" cy="1200" r="207.0" fill="none" stroke="#F7E3AE" stroke-width="3"/>
+<text x="1800" y="1186.2" fill="#E5AB3E" font-family="Archivo Black" font-size="119" text-anchor="middle" dominant-baseline="central" letter-spacing="2.3000000000000003">HZM</text>
+<line x1="1703.4" y1="1273.6" x2="1896.6" y2="1273.6" stroke="#F7E3AE" stroke-width="4"/>
+<text x="1800" y="1326.5" fill="#F7F2E4" font-family="Montserrat" font-size="41" text-anchor="middle" dominant-baseline="central" letter-spacing="4.6000000000000005">2026</text>
+<text x="1800" y="2600" fill="#E5AB3E" font-family="Archivo Black" font-size="459" text-anchor="middle" dominant-baseline="central" letter-spacing="0">REUNION</text>
+<text x="1800" y="3150" fill="#F7E3AE" font-family="Montserrat" font-size="280" text-anchor="middle" dominant-baseline="central" letter-spacing="36">2026</text>
+</svg>

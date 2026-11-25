@@ -490,3 +490,42 @@ def build_scene(design_id, side):
     if side not in ("front", "back"):
         raise ValueError("side must be front or back")
     return _BUILDERS[design_id](Scene(), side)
+
+
+def _contact_sheet():
+    cw, ch, label = 460, 537, 46
+    pad = 20
+    sheet = Image.new("RGB", (4 * (cw + pad) + pad, 8 * (ch + label + pad) + pad),
+                      INK)
+    d = ImageDraw.Draw(sheet)
+    f = font(MREG, 26)
+    for i, design in enumerate(DESIGNS):
+        bg = CREAM if i % 2 == 0 else FOREST
+        ink = FOREST if i % 2 == 0 else CREAM
+        for j, side in enumerate(("front", "back")):
+            col, row = i % 4, (i // 4) * 2 + j
+            x = pad + col * (cw + pad)
+            y = pad + row * (ch + label + pad)
+            cell = Image.new("RGBA", (cw, ch), bg + (255,))
+            stem = f"{design['id']:02d}-{design['name']}-{side}"
+            art = Image.open(OUT / "print-png" / (stem + ".png")).convert("RGBA")
+            art.thumbnail((cw - 30, ch - 30), Image.LANCZOS)
+            cell.alpha_composite(art, ((cw - art.width) // 2, (ch - art.height) // 2))
+            sheet.paste(cell.convert("RGB"), (x, y))
+            d.text((x + 6, y + ch + 8), f"{stem}  ·  {design['advert']}",
+                   font=f, fill=ink)
+    sheet.save(OUT / "00-contact-sheet.png", "PNG", optimize=True, dpi=(150, 150))
+
+
+def main():
+    (OUT / "svg").mkdir(parents=True, exist_ok=True)
+    (OUT / "print-png").mkdir(parents=True, exist_ok=True)
+    for design in DESIGNS:
+        for side in ("front", "back"):
+            stem = f"{design['id']:02d}-{design['name']}-{side}"
+            scene = build_scene(design["id"], side)
+            render_png(scene, str(OUT / "print-png" / (stem + ".png")))
+            render_svg(scene, str(OUT / "svg" / (stem + ".svg")))
+            print("wrote", stem)
+    _contact_sheet()
+    print("wrote 00-contact-sheet.png")

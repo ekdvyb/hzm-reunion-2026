@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3600" height="4200" viewBox="0 0 3600 4200">
+<circle cx="1800" cy="1600" r="520" fill="none" stroke="#E5AB3E" stroke-width="20"/>
+<circle cx="1800" cy="1600" r="468.0" fill="none" stroke="#F7E3AE" stroke-width="6"/>
+<text x="1800" y="1568.8" fill="#E5AB3E" font-family="Archivo Black" font-size="270" text-anchor="middle" dominant-baseline="central" letter-spacing="5.2">HZM</text>
+<line x1="1581.6" y1="1766.4" x2="2018.4" y2="1766.4" stroke="#F7E3AE" stroke-width="10"/>
+<text x="1800" y="1886.0" fill="#F7F2E4" font-family="Montserrat" font-size="93" text-anchor="middle" dominant-baseline="central" letter-spacing="10.4">2026</text>
+<text x="1800" y="2700" fill="#F7E3AE" font-family="Montserrat" font-size="150" text-anchor="middle" dominant-baseline="central" letter-spacing="12">SATURDAY 5 DECEMBER 2026</text>
+<text x="1800" y="3200" fill="#E5AB3E" font-family="Montserrat" font-size="110" text-anchor="middle" dominant-baseline="central" letter-spacing="6">#HZMReunion2026</text>
+</svg>

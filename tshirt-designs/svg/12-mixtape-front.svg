@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3600" height="4200" viewBox="0 0 3600 4200">
+<rect x="520" y="1050" width="2560" height="1900" fill="none" stroke="#E5AB3E" stroke-width="14" rx="120"/>
+<circle cx="1150" cy="1900" r="330" fill="none" stroke="#F7E3AE" stroke-width="12"/>
+<circle cx="1150" cy="1900" r="110" fill="none" stroke="#E5AB3E" stroke-width="10"/>
+<circle cx="2450" cy="1900" r="330" fill="none" stroke="#F7E3AE" stroke-width="12"/>
+<circle cx="2450" cy="1900" r="110" fill="none" stroke="#E5AB3E" stroke-width="10"/>
+<rect x="900" y="2450" width="1800" height="250" fill="none" stroke="#B87A2A" stroke-width="6"/>
+<text x="1800" y="2570" fill="#F7E3AE" font-family="Archivo Black" font-size="160" text-anchor="middle" dominant-baseline="central" letter-spacing="20">HZM</text>
+<text x="1800" y="3350" fill="#E5AB3E" font-family="Montserrat" font-size="260" text-anchor="middle" dominant-baseline="central" letter-spacing="18">REUNION 2026</text>
+</svg>

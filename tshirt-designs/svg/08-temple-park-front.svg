@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3600" height="4200" viewBox="0 0 3600 4200">
+<circle cx="1800" cy="1100" r="120" fill="#E5AB3E" stroke="#E5AB3E" stroke-width="12"/>
+<line x1="1800" y1="1220" x2="1800" y2="2700" stroke="#F7E3AE" stroke-width="10"/>
+<circle cx="1800" cy="2820" r="120" fill="#E5AB3E" stroke="#E5AB3E" stroke-width="12"/>
+<text x="1800" y="700" fill="#E5AB3E" font-family="Cormorant Garamond" font-size="250" text-anchor="middle" dominant-baseline="central" letter-spacing="14">THE TEMPLE</text>
+<text x="1800" y="3250" fill="#E5AB3E" font-family="Cormorant Garamond" font-size="260" text-anchor="middle" dominant-baseline="central" letter-spacing="14">KINGFISHER PARK</text>
+<text x="1800" y="3650" fill="#F7E3AE" font-family="Montserrat" font-size="120" text-anchor="middle" dominant-baseline="central" letter-spacing="20">HARARE</text>
+</svg>

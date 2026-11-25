@@ -68,5 +68,24 @@ class TestDesigns(unittest.TestCase):
                         self.assertIn(word, allowed)
 
 
+class TestOutputs(unittest.TestCase):
+    def test_all_outputs_exist_and_are_print_ready(self):
+        from PIL import Image
+        ct.main()
+        for d in ct.DESIGNS:
+            for side in ("front", "back"):
+                stem = f"{d['id']:02d}-{d['name']}-{side}"
+                png = os.path.join(ct.OUT, "print-png", stem + ".png")
+                svg = os.path.join(ct.OUT, "svg", stem + ".svg")
+                self.assertTrue(os.path.isfile(png))
+                self.assertTrue(os.path.isfile(svg))
+                with Image.open(png) as im:
+                    self.assertEqual(im.size, (3600, 4200))
+                    self.assertEqual(im.mode, "RGBA")
+                    self.assertEqual(tuple(round(v) for v in im.info["dpi"]), (300, 300))
+                    self.assertEqual(im.getpixel((0, 0))[3], 0)
+                self.assertIn("<svg", ct.Path(svg).read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()
