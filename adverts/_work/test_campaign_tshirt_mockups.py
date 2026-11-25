@@ -7,6 +7,48 @@ import campaign_tshirts as ct
 
 
 class TestGarmentMockups(unittest.TestCase):
+    def test_committed_previews_exist_before_regeneration(self):
+        files = list((cm.MOCK_OUT / "garment").glob("*.png"))
+        self.assertEqual(len(files), 64)
+        for d in ct.DESIGNS:
+            for side in ("front", "back"):
+                for colour in ("cream", "forest"):
+                    p = (cm.MOCK_OUT / "garment" /
+                         f"{d['id']:02d}-{d['name']}-{side}-{colour}.png")
+                    self.assertTrue(p.is_file(), str(p))
+                    with Image.open(p) as im:
+                        self.assertEqual(im.size, (2000, 2400))
+
+    def test_artwork_matches_named_source(self):
+        for d in ct.DESIGNS:
+            for side in ("front", "back"):
+                stem = f"{d['id']:02d}-{d['name']}-{side}"
+                x0 = (cm.W - cm.ART_W) // 2
+                y0 = int(cm.H * (.47 if side == "front" else .46) - cm.ART_H / 2)
+                with Image.open(ct.OUT / "print-png" / (stem + ".png")) as src:
+                    art = src.convert("RGBA").resize(
+                        (cm.ART_W, cm.ART_H), Image.LANCZOS)
+                mask, _ = cm._tee_mask(cm.W, cm.H)
+                raw = art.getchannel("A").tobytes()
+                samples = []
+                for off in range(0, len(raw), 2000):
+                    pos = raw.find(b"\xff", off, min(off + 8000, len(raw)))
+                    if pos >= 0:
+                        x, y = pos % cm.ART_W, pos // cm.ART_W
+                        if mask.getpixel((x0 + x, y0 + y)) == 255:
+                            samples.append((x, y))
+                    if len(samples) == 8:
+                        break
+                self.assertGreaterEqual(len(samples), 4, stem)
+                for colour in ("cream", "forest"):
+                    p = cm.MOCK_OUT / "garment" / f"{stem}-{colour}.png"
+                    with Image.open(p) as preview:
+                        for x, y in samples:
+                            self.assertEqual(
+                                preview.getpixel((x0 + x, y0 + y))[:3],
+                                art.getpixel((x, y))[:3],
+                                f"{stem}-{colour} at {(x, y)}")
+
     def test_uses_house_shirt_mask(self):
         self.assertIs(cm._tee_mask.__module__, "campaign_digital")
 
