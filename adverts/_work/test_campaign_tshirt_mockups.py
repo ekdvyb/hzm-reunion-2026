@@ -31,3 +31,18 @@ class TestGarmentMockups(unittest.TestCase):
         c = cm.render_mockup(1, "front", False)
         self.assertNotEqual(a.tobytes(), b.tobytes())
         self.assertNotEqual(a.tobytes(), c.tobytes())
+
+
+class TestOnModelPreviews(unittest.TestCase):
+    def test_on_model_photos_exist(self):
+        for name in ("01-crest-cream-model.png", "03-sunburst-forest-model.png"):
+            p = cm.MOCK_OUT / "on-model" / name
+            self.assertTrue(p.is_file(), str(p))
+            with Image.open(p) as im:
+                self.assertGreater(im.width, 700)
+                self.assertGreater(im.height, 700)
+
+    def test_readme_labels_photos_as_illustrative(self):
+        text = (cm.MOCK_OUT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("illustrative", text)
+        self.assertIn("00-contact-cream.png", text)

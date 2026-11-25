@@ -76,8 +76,42 @@ def contact_sheet(cream):
     return sheet
 
 
+def render_on_model(design_id, cream):
+    """Illustrative figure wearing the real front print; not a proof."""
+    im = Image.new("RGB", (1200, 1500), ct.INK if cream else ct.CREAM)
+    d = ImageDraw.Draw(im)
+    skin, hair = (151, 103, 72), (31, 21, 16)
+    d.ellipse([470, 250, 730, 430], fill=skin)                     # neck/shoulders
+    for pts in ([(420, 420), (330, 720), (350, 950)],
+                [(780, 420), (870, 720), (850, 950)]):
+        d.line(pts, fill=skin, width=110, joint="curve")
+        d.ellipse([pts[-1][0] - 52, pts[-1][1] - 20,
+                   pts[-1][0] + 52, pts[-1][1] + 90], fill=skin)
+    d.ellipse([500, 80, 700, 310], fill=skin)                      # head
+    d.pieslice([492, 62, 708, 240], 180, 360, fill=hair)
+    d.ellipse([556, 196, 568, 208], fill=hair)
+    d.ellipse([632, 196, 644, 208], fill=hair)
+    d.arc([570, 215, 630, 255], 15, 165, fill=hair, width=5)
+    shirt = render_mockup(design_id, "front", cream)
+    mask, _ = _tee_mask(W, H)
+    box = (450, 480, 1550, 1680)
+    patch = shirt.crop(box).resize((638, 696), Image.LANCZOS)
+    patch.putalpha(mask.crop(box).resize((638, 696), Image.LANCZOS))
+    im.paste(patch, (281, 360), patch)
+    d = ImageDraw.Draw(im)
+    f = ct.font(ct.MBOLD, 32)
+    ink = ct.CREAM if cream else ct.FOREST
+    d.text((600, 1300), "ILLUSTRATIVE · NOT A PRINT PROOF", font=f, fill=ink,
+           anchor="mm")
+    d.text((600, 1360), f"{design_id:02d} " +
+           next(x["name"] for x in ct.DESIGNS if x["id"] == design_id).upper() +
+           " · " + ("CREAM" if cream else "FOREST"), font=f, fill=ink, anchor="mm")
+    return im
+
+
 def main():
     (MOCK_OUT / "garment").mkdir(parents=True, exist_ok=True)
+    (MOCK_OUT / "on-model").mkdir(parents=True, exist_ok=True)
     for d in ct.DESIGNS:
         for side in ("front", "back"):
             for colour, cream in (("cream", True), ("forest", False)):
@@ -87,7 +121,11 @@ def main():
     for colour, cream in (("cream", True), ("forest", False)):
         contact_sheet(cream).save(MOCK_OUT / f"00-contact-{colour}.png",
                                   "PNG", optimize=True, dpi=(150, 150))
-    print("wrote 64 garment previews and 2 contact sheets")
+    for design_id, cream, name in ((1, True, "01-crest-cream-model.png"),
+                                   (3, False, "03-sunburst-forest-model.png")):
+        render_on_model(design_id, cream).save(MOCK_OUT / "on-model" / name,
+                                               "PNG", optimize=True)
+    print("wrote 64 garment previews, 2 contact sheets and 2 on-model illustrations")
 
 
 if __name__ == "__main__":
