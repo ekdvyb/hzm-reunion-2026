@@ -39,5 +39,34 @@ class TestScaffolding(unittest.TestCase):
         os.remove(path)
 
 
+class TestDesigns(unittest.TestCase):
+    def test_all_designs_have_two_sides(self):
+        from PIL import Image, ImageDraw
+        self.assertEqual(len(ct.DESIGNS), 16)
+        d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+        for design in ct.DESIGNS:
+            for side in ("front", "back"):
+                s = ct.build_scene(design["id"], side)
+                self.assertGreater(len(s.items), 0)
+                self.assertTrue(all(0 <= it.get("x", 0) <= 3600 for it in s.items))
+                for it in s.items:
+                    if it["kind"] == "text":
+                        f = ct.font(it["font"], it["size"])
+                        self.assertLessEqual(
+                            ct.text_width(d, it["text"], f, it.get("tracking", 0)), 3600)
+
+    def test_copy_is_approved(self):
+        allowed = set("HZM DEC #HZMReunion2026 #ComeAndBeTogetherAgain "
+                      "#HarareZimbabweMission".upper().split())
+        for value in ct.EVENT.values():
+            if isinstance(value, str):
+                allowed.update(value.upper().replace(".", "").split())
+        for design in ct.DESIGNS:
+            for side in ("front", "back"):
+                for it in ct.build_scene(design["id"], side).items:
+                    for word in it.get("text", "").upper().replace(".", "").split():
+                        self.assertIn(word, allowed)
+
+
 if __name__ == "__main__":
     unittest.main()
