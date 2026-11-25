@@ -8,7 +8,8 @@ The Temple, 10:00 AM, then Kingfisher Park, Harare.
 - `print-png/NN-name-front.png` and `...-back.png` — the production files.
   Transparent RGBA, **3600 × 4200 px**, saved at **300 dpi** = 12 × 14 in.
 - `svg/NN-name-front.svg` and `...-back.svg` — editable vector masters with the
-  same geometry, text and embedded official marks.
+  same geometry, text, embedded official marks, and the fonts they use embedded
+  as `@font-face`.
 - `00-contact-sheet.png` — all 32 placements at a glance, on cream and forest
   swatches. Preview only; do not print from it.
 - `fonts/` — Archivo Black, Cormorant Garamond and Montserrat (regular, bold) as

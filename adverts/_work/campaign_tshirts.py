@@ -36,6 +36,14 @@ EVENT = g.EVENT
 
 _FAMILY = {ARCHIVO: "Archivo Black", CORM: "Cormorant Garamond",
            MREG: "Montserrat", MBOLD: "Montserrat"}
+_FACES = ((ARCHIVO, "Archivo Black", 400), (CORM, "Cormorant Garamond", 400),
+          (MREG, "Montserrat", 400), (MBOLD, "Montserrat", 700))
+
+
+def _mark_box(path, cx, cy, size):
+    with Image.open(path) as src:
+        h = size * src.height / src.width
+    return cx - size / 2, cy - h / 2, size, h
 
 
 def font(path, size):
@@ -140,12 +148,10 @@ def render_png(scene, path):
                 d.line(it["points"] + [it["points"][0]], fill=it["color"],
                        width=it["width"], joint="curve")
         elif k == "mark":
-            size = it["size"]
+            x, y, w, h = _mark_box(it["path"], it["cx"], it["cy"], it["size"])
             mark = Image.open(it["path"]).convert("RGBA")
-            mark = mark.resize((int(size), int(size * mark.height / mark.width)),
-                               Image.LANCZOS)
-            im.alpha_composite(mark, (int(it["cx"] - mark.width / 2),
-                                      int(it["cy"] - mark.height / 2)))
+            mark = mark.resize((int(w), int(h)), Image.LANCZOS)
+            im.alpha_composite(mark, (int(x), int(y)))
             d = ImageDraw.Draw(im)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     im.save(path, "PNG", optimize=True, dpi=(300, 300))
@@ -155,15 +161,24 @@ def render_svg(scene, path):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" '
            f'xmlns:xlink="http://www.w3.org/1999/xlink" '
            f'width="{W}" height="{H}" viewBox="0 0 {W} {H}">']
+    used = {it["font"] for it in scene.items if it["kind"] == "text"}
+    faces = "".join(
+        f'@font-face{{font-family:"{family}";font-weight:{weight};'
+        f'src:url(data:font/ttf;base64,{mark_base64(path)}) format("truetype");}}'
+        for path, family, weight in _FACES if path in used)
+    if faces:
+        out.append(f"<style>{faces}</style>")
     for it in scene.items:
         k = it["kind"]
         c = _hex(it["color"]) if "color" in it else None
         if k == "text":
             anchor = {"l": "start", "m": "middle", "r": "end"}[it["anchor"][0]]
             baseline = {"l": "hanging", "m": "central", "t": "hanging"}[it["anchor"][1]]
+            weight = 700 if it["font"] == MBOLD else 400
             out.append(f'<text x="{it["x"]}" y="{it["y"]}" fill="{c}" '
-                       f'font-family="{_FAMILY[it["font"]]}" font-size="{it["size"]}" '
-                       f'text-anchor="{anchor}" dominant-baseline="{baseline}" '
+                       f'font-family="{_FAMILY[it["font"]]}" font-weight="{weight}" '
+                       f'font-size="{it["size"]}" text-anchor="{anchor}" '
+                       f'dominant-baseline="{baseline}" '
                        f'letter-spacing="{it["tracking"]}">{html.escape(it["text"])}</text>')
         elif k == "line":
             out.append(f'<line x1="{it["x1"]}" y1="{it["y1"]}" x2="{it["x2"]}" '
@@ -185,9 +200,9 @@ def render_svg(scene, path):
             out.append(f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" '
                        f'stroke-width="{it["width"]}"/>')
         elif k == "mark":
-            x, y = it["cx"] - it["size"] / 2, it["cy"] - it["size"] / 2
-            out.append(f'<image x="{x}" y="{y}" width="{it["size"]}" '
-                       f'height="{it["size"]}" xlink:href="data:image/png;base64,'
+            x, y, w, h = _mark_box(it["path"], it["cx"], it["cy"], it["size"])
+            out.append(f'<image x="{x}" y="{y}" width="{w}" height="{h}" '
+                       f'xlink:href="data:image/png;base64,'
                        f'{mark_base64(it["path"])}"/>')
     out.append("</svg>")
     os.makedirs(os.path.dirname(path), exist_ok=True)

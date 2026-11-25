@@ -1,7 +1,12 @@
 import os
+import re
 import unittest
 
 import campaign_tshirts as ct
+
+
+def setUpModule():
+    ct.main()
 
 
 class TestScaffolding(unittest.TestCase):
@@ -71,7 +76,6 @@ class TestDesigns(unittest.TestCase):
 class TestOutputs(unittest.TestCase):
     def test_all_outputs_exist_and_are_print_ready(self):
         from PIL import Image
-        ct.main()
         for d in ct.DESIGNS:
             for side in ("front", "back"):
                 stem = f"{d['id']:02d}-{d['name']}-{side}"
@@ -85,6 +89,41 @@ class TestOutputs(unittest.TestCase):
                     self.assertEqual(tuple(round(v) for v in im.info["dpi"]), (300, 300))
                     self.assertEqual(im.getpixel((0, 0))[3], 0)
                 self.assertIn("<svg", ct.Path(svg).read_text(encoding="utf-8"))
+
+
+class TestSvgMasters(unittest.TestCase):
+    def test_svg_marks_keep_source_aspect(self):
+        from PIL import Image
+        for d in ct.DESIGNS:
+            for side in ("front", "back"):
+                stem = f"{d['id']:02d}-{d['name']}-{side}"
+                marks = [it for it in ct.build_scene(d["id"], side).items
+                         if it["kind"] == "mark"]
+                if not marks:
+                    continue
+                xml = ct.Path(ct.OUT / "svg" / (stem + ".svg")).read_text(encoding="utf-8")
+                images = re.findall(r"<image[^>]*>", xml)
+                self.assertEqual(len(images), len(marks), stem)
+                for tag, it in zip(images, marks):
+                    w = float(re.search(r'width="([\d.]+)"', tag).group(1))
+                    h = float(re.search(r'height="([\d.]+)"', tag).group(1))
+                    with Image.open(it["path"]) as src:
+                        self.assertAlmostEqual(h / w, src.height / src.width,
+                                               places=3, msg=stem)
+
+    def test_svg_embeds_fonts_and_bold_weight(self):
+        for d in ct.DESIGNS:
+            for side in ("front", "back"):
+                stem = f"{d['id']:02d}-{d['name']}-{side}"
+                xml = ct.Path(ct.OUT / "svg" / (stem + ".svg")).read_text(encoding="utf-8")
+                items = ct.build_scene(d["id"], side).items
+                used = {it["font"] for it in items if it["kind"] == "text"}
+                self.assertEqual(xml.count("@font-face"), len(used), stem)
+                for path in used:
+                    self.assertIn(ct.mark_base64(path), xml, stem)
+                for it in items:
+                    if it["kind"] == "text" and it["font"] == ct.MBOLD:
+                        self.assertIn('font-weight="700"', xml, stem)
 
 
 if __name__ == "__main__":
