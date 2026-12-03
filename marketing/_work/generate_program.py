@@ -239,7 +239,7 @@ def poster(w, h):
     pad = w * 0.022
     label(d, m + pad, py + h * 0.010, "ENTRANCE & PAYMENT", w * 0.0135, FOREST, 0.22)
     f = font(MBOLD, w * 0.0155)
-    text(d, (m + pad, py + h * 0.031), "US$5 per adult  \u00b7  US$4 per child",
+    text(d, (m + pad, py + h * 0.031), "US$5 per adult  \u00b7  Kids free",
          f, FOREST, tracking=f.size * 0.02)
     f = font(MBOLD, w * 0.0115)
     text(d, (m + pad, py + h * 0.052),
@@ -324,7 +324,7 @@ def cover(w, h):
     d.rounded_rectangle([m, py, w - m, py + h * 0.115], radius=w * 0.014, fill=GOLD)
     label(d, w / 2, py + h * 0.014, "ENTRANCE", w * 0.0135, FOREST, 0.30, "mt")
     f = font(MBOLD, w * 0.021)
-    text(d, (w / 2, py + h * 0.033), "US$5 per adult  \u00b7  US$4 per child",
+    text(d, (w / 2, py + h * 0.033), "US$5 per adult  \u00b7  Kids free",
          f, FOREST, anchor="mt", tracking=f.size * 0.02)
     f = font(MBOLD, w * 0.0145)
     text(d, (w / 2, py + h * 0.062),
@@ -422,7 +422,6 @@ def fees_page(w, h):
     y += w * 0.020
     fees = [
         ("Adult entrance", "US$5"),
-        ("Kids entrance", "US$4"),
         ("Braai pack (optional)", "US$5\u201310"),
         ("Drinks", "US$2"),
         ("Local transport", "US$2"),
@@ -474,8 +473,8 @@ def fees_page(w, h):
     notes = [
         "Food & braai: bring your own food, or buy a braai pack on the day.",
         "Games: our games are free for all. Kingfisher's games are optional and paid by you.",
-        "Kids special: a mascot and a jumping castle. Kids entrance is US$4.",
-        "Families: spouses and children are welcome. Entrance, refreshments and transport are per person.",
+        "Kids special: a mascot and a jumping castle. Children enter free.",
+        "Families: spouses and children are welcome. Adults pay entrance; refreshments and transport are per person.",
         "Accommodation: ask the committee for affordable bed-and-breakfast options.",
         "Temple worship: 30 November \u2013 4 December, at your own convenience, open to all.",
     ]

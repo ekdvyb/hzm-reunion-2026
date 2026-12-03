@@ -18,7 +18,7 @@ Kingfisher Park at 5:00 PM.
 - **11:00 AM:** Meet at The Temple, Harare
 - **12:15 PM:** Travel together to Kingfisher Park, if you are willing
 - **5:00 PM:** Finish at Kingfisher Park
-- **Entrance:** US$5 per adult · US$4 per child · braai pack US$5–10 · drinks US$2 · local transport US$2
+- **Entrance:** US$5 per adult · kids free · braai pack US$5–10 · drinks US$2 · local transport US$2
 - **Payment:** EcoCash to President Bomba, Chief Treasurer — send proof to a committee contact
 - **Families:** children welcome; mascot and jumping castle for the kids
 - **RSVP:** Samantha Chauya 0779 227 983 · Griffiths Mukwaira 0776 451 344 · Elvis Kwaramba 0772 527 284
