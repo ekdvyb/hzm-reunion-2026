@@ -93,6 +93,10 @@ each Facebook post with a personal line.
 
 | File | Pixels | Print size | Use |
 |---|---|---|---|
+| `program-poster-a3-3508x4961.png` | 3508 × 4961 | A3 at 300 dpi | Full programme, fees and payment reminder |
+| `HZM-Reunion-2026-Programme-Poster-A3.pdf` | — | A3 PDF | Print-ready programme poster |
+| `program-brochure-p1…p4-a4-2480x3508.png` | 2480 × 3508 each | A4 at 300 dpi | Four-page programme brochure |
+| `HZM-Reunion-2026-Programme-Brochure-A4.pdf` | — | A4 PDF, 4 pages | Print double-sided and fold |
 | `poster-a3-3508x4961.png` | 3508 × 4961 | A3 at 300 dpi | Street, church, shop, office poster |
 | `invitation-front-1500x2100.png` | 1500 × 2100 | 127 × 178 mm at 300 dpi | Invitation front, also good on WhatsApp |
 | `invitation-back-1500x2100.png` | 1500 × 2100 | 127 × 178 mm at 300 dpi | Map, travel plan, contacts |

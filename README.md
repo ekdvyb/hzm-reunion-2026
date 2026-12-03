@@ -1,8 +1,9 @@
 # Harare Zimbabwe Mission Reunion 2026
 
 The campaign site and full marketing pack for the **Harare Zimbabwe Mission
-Reunion 2026** — Saturday 5 December 2026, The Temple at 10:00 AM, then
-Kingfisher Park, Harare.
+Reunion 2026** — Saturday 5 December 2026. Optional Chikonoganda's memorial
+service in Marondera 9:00–10:00 AM, The Temple at 11:00 AM, finishing at
+Kingfisher Park at 5:00 PM.
 
 **Live site:** <https://hzm-reunion-2026.vercel.app>
 
@@ -13,8 +14,12 @@ Kingfisher Park, Harare.
 > Calling every comrade. Come and be together again.
 
 - **Date:** Saturday 5 December 2026
-- **Start:** The Temple, 10:00 AM
-- **Then:** Kingfisher Park, Harare — travel together from The Temple, if you are willing
+- **9:00–10:00 AM:** Chikonoganda's memorial service, Marondera — for those willing to go
+- **11:00 AM:** Meet at The Temple, Harare
+- **12:15 PM:** Travel together to Kingfisher Park, if you are willing
+- **5:00 PM:** Finish at Kingfisher Park
+- **Entrance:** US$5 per adult · US$4 per child · braai pack US$5–10 · drinks US$2 · local transport US$2
+- **Payment:** EcoCash to President Bomba, Chief Treasurer — send proof to a committee contact
 - **Families:** children welcome; mascot and jumping castle for the kids
 - **RSVP:** Samantha Chauya 0779 227 983 · Griffiths Mukwaira 0776 451 344 · Elvis Kwaramba 0772 527 284
 
@@ -28,7 +33,7 @@ Kingfisher Park, Harare.
 | `assets/` | Optimised web images, logo, OG image, silent hero loop |
 | `reunion-2026.ics` | Calendar file with two reminders |
 | `marketing/base/` | Original 21-post ad pack and 8K cover master |
-| `marketing/campaign/print/` | A3 poster at 300 dpi, invitations, ticket, badge, table sign, sticker |
+| `marketing/campaign/print/` | Programme poster (A3), programme brochure (A4), poster, invitations, ticket, badge, table sign, sticker |
 | `marketing/campaign/digital/` | 19 platform-sized stills — profiles, covers, banners, merch, wallpaper |
 | `marketing/campaign/video/` | 7 silent MP4s, 1 WebM, 2 GIF previews |
 | `marketing/campaign/brand/` | Logo suite, monograms, avatar, favicon, 6-page brand guide |
@@ -36,6 +41,7 @@ Kingfisher Park, Harare.
 | `marketing/campaign/press/` | Press release (PDF, PNG, Markdown) |
 | `marketing/campaign/content-calendar.*` | 40 ready-to-post captions for 5 Nov – 6 Dec 2026 |
 | `marketing/campaign/MANIFEST.txt` | Every campaign file with size and SHA-256 |
+| `marketing/_work/generate_program.py` | Source for the programme poster and brochure |
 
 The landing page links directly to the poster, invitation, videos, brand guide,
 media kit, press release, content calendar and the full archive, so anyone can
