@@ -1,0 +1,9 @@
+adverts
+docs
+tshirt-designs
+marketing/base
+marketing/_work
+.vercel
+.git
+node_modules
+.env.local
