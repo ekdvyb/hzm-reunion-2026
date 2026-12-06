@@ -32,6 +32,8 @@ Kingfisher Park at 5:00 PM.
 | `index.html` | Memories landing page with reunion reel, upscaled photos, thank-you credits and campaign links |
 | `invitation.html` | Original invitation microsite, preserved as the campaign archive |
 | `assets/` | Logo, campaign images, upscaled memories gallery, downloadable photo ZIP and reunion highlights reel |
+| `Reunion  2026/*.jpg` | Original reunion photo source set |
+| `THANK-YOU-NOTICE.md` | Committee thank-you notice source text |
 | `reunion-2026.ics` | Calendar file with two reminders |
 | `marketing/base/` | Original 21-post ad pack and 8K cover master |
 | `marketing/campaign/print/` | Programme poster (A3), programme brochure (A4), poster, invitations, ticket, badge, table sign, sticker |
@@ -39,10 +41,11 @@ Kingfisher Park at 5:00 PM.
 | `marketing/campaign/video/` | 7 silent MP4s, 1 WebM, 2 GIF previews |
 | `marketing/campaign/brand/` | Logo suite, monograms, avatar, favicon, 6-page brand guide |
 | `marketing/campaign/mediakit/` | 4-page media kit |
-| `marketing/campaign/press/` | Press release (PDF, PNG, Markdown) |
+| `marketing/campaign/press/` | Press release and thank-you notice (PDF, PNG, Markdown) |
 | `marketing/campaign/content-calendar.*` | 40 ready-to-post captions for 5 Nov – 6 Dec 2026 |
 | `marketing/campaign/MANIFEST.txt` | Every campaign file with size and SHA-256 |
 | `marketing/_work/generate_program.py` | Source for the programme poster and brochure |
+| `marketing/_work/generate_thank_you.py` | Source for the thank-you notice artwork |
 
 The memories landing page links to the original invitation and campaign pack,
 including the brand guide, media kit and press release. The original campaign
