@@ -29,8 +29,9 @@ Kingfisher Park at 5:00 PM.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The landing page and invitation microsite |
-| `assets/` | Optimised web images, logo, OG image, silent hero loop |
+| `index.html` | Memories landing page with reunion reel, upscaled photos, thank-you credits and campaign links |
+| `invitation.html` | Original invitation microsite, preserved as the campaign archive |
+| `assets/` | Logo, campaign images, upscaled memories gallery and reunion highlights reel |
 | `reunion-2026.ics` | Calendar file with two reminders |
 | `marketing/base/` | Original 21-post ad pack and 8K cover master |
 | `marketing/campaign/print/` | Programme poster (A3), programme brochure (A4), poster, invitations, ticket, badge, table sign, sticker |
@@ -43,9 +44,9 @@ Kingfisher Park at 5:00 PM.
 | `marketing/campaign/MANIFEST.txt` | Every campaign file with size and SHA-256 |
 | `marketing/_work/generate_program.py` | Source for the programme poster and brochure |
 
-The landing page links directly to the poster, invitation, videos, brand guide,
-media kit, press release, content calendar and the full archive, so anyone can
-carry the invitation without asking for files.
+The memories landing page links to the original invitation and campaign pack,
+including the brand guide, media kit and press release. The original campaign
+page and materials remain available as an archive.
 
 **Full pack download:**
 <https://github.com/ekdvyb/hzm-reunion-2026/releases/latest/download/HZM-Reunion-2026-adverts.zip>
@@ -73,8 +74,8 @@ No build command or output directory is required.
 
 `vercel.json` adds long-lived caching for `assets/` and basic security headers.
 
-After the final domain is known, set the absolute Open Graph and canonical URLs
-in `index.html` (currently `https://hzm-reunion-2026.vercel.app/`).
+The landing page and campaign archive use the live domain for their Open Graph
+and canonical URLs: `https://hzm-reunion-2026.vercel.app/`.
 
 ---
 
