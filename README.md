@@ -31,7 +31,7 @@ Kingfisher Park at 5:00 PM.
 |---|---|
 | `index.html` | Memories landing page with reunion reel, upscaled photos, thank-you credits and campaign links |
 | `invitation.html` | Original invitation microsite, preserved as the campaign archive |
-| `assets/` | Logo, campaign images, upscaled memories gallery and reunion highlights reel |
+| `assets/` | Logo, campaign images, upscaled memories gallery, downloadable photo ZIP and reunion highlights reel |
 | `reunion-2026.ics` | Calendar file with two reminders |
 | `marketing/base/` | Original 21-post ad pack and 8K cover master |
 | `marketing/campaign/print/` | Programme poster (A3), programme brochure (A4), poster, invitations, ticket, badge, table sign, sticker |
@@ -50,6 +50,9 @@ page and materials remain available as an archive.
 
 **Full pack download:**
 <https://github.com/ekdvyb/hzm-reunion-2026/releases/latest/download/HZM-Reunion-2026-adverts.zip>
+
+**All repository pictures (275 images):**
+<https://github.com/ekdvyb/hzm-reunion-2026/releases/latest/download/HZM-Reunion-2026-All-Repo-Pictures.zip>
 
 ---
 
